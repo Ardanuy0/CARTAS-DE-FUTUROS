@@ -1,0 +1,113 @@
+# Cartas de futuro — proyecto final de HIA (futuro regenerativo). Versión 2 (2026-11-27), revisable.
+# COLOR = TIPO (distancia en el cono de futuros) · SÍMBOLO DEL PIE = ÁMBITO.
+#   tendencia: ya pasa y seguirá (probable) · emergente: existe en pequeño (plausible) · ruptura: lo cambia todo (posible)
+# Se juega con tres montones por tipo: una tendencia (el problema), una emergente (la palanca), una ruptura (la sacudida).
+# Cada carta: fenómeno en neutro; si es amenaza u oportunidad, y para quién, lo decide quien juega (reverso).
+# logo: "vN:celda" o "wN:celda" = logo de Vizcom (vizcom/resultados/vN.png o resultados2/wN.png, celda 1-12); sin logo, glifo vectorial.
+#   Preparar los logos: python logos.py
+# Construir: python cartas.py → salida/Cartas_futuro.pptx (A4, tamaño real) y salida/tirador.html (tiradas)
+
+meta:
+  titulo: "Cartas de futuro"
+  subtitulo: "Para imaginar futuros regenerativos y los objetos que los harán posibles"
+  credito: "Desarrollado por Grata – Associació Cultural, Social i Educativa per al Bé Comú"
+  credito_corto: "Grata"
+  licencia: "CC BY-SA 4.0"
+  licencia_texto: "Licencia Creative Commons Atribución-CompartirIgual 4.0: se puede copiar, adaptar y compartir citando a Grata y con la misma licencia."
+  licencia_url: "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+
+tipos:
+  tendencia: {nombre: "Tendencia", nivel: 1, color: "A86B12", cono: "probable",
+              lectura: "Ya está pasando y seguirá", papel: "el problema"}
+  emergente: {nombre: "Emergente", nivel: 2, color: "1D746D", cono: "plausible",
+              lectura: "Hoy existe en pequeño", papel: "la palanca"}
+  ruptura:   {nombre: "Ruptura",   nivel: 3, color: "6A3D9A", cono: "posible",
+              lectura: "Poco probable, lo cambia todo", papel: "la sacudida"}
+
+ambitos:
+  planeta:  {nombre: "Planeta y vida"}
+  sociedad: {nombre: "Sociedad"}
+  tecnica:  {nombre: "Técnica y materia"}
+
+reverso:
+  pregunta: "¿Amenaza u oportunidad?"
+  sub: "¿Para quién?"
+
+cartas:
+  # ---------------- PLANETA Y VIDA
+  - {ambito: planeta, tipo: tendencia, glifo: calor, titulo: "Calor extremo",
+     texto: "Los veranos se alargan y las olas de calor se vuelven habituales. Hay horas y semanas en que la calle deja de ser habitable."}
+  - {ambito: planeta, tipo: tendencia, glifo: agua, titulo: "Agua escasa",
+     texto: "Las sequías son más largas y el agua dulce se reparte por cuotas. Cada litro tiene un uso prioritario, un turno y un precio."}
+  - {ambito: planeta, tipo: tendencia, glifo: mar, titulo: "El mar avanza",
+     texto: "La costa retrocede: playas que desaparecen, temporales que entran en las calles, casas y paseos que hay que mover."}
+  - {ambito: planeta, tipo: tendencia, glifo: especies, titulo: "Desaparecen especies",
+     texto: "Cada año hay menos insectos, aves y peces. Polinizar o limpiar el agua, que la naturaleza hacía gratis, deja de pasar solo."}
+  - {ambito: planeta, tipo: emergente, glifo: suelo, titulo: "Suelo vivo",
+     texto: "El suelo se trata como un organismo: se alimenta, se mide y se protege. Lo que vuelve a la tierra importa tanto como lo que sale."}
+  - {ambito: planeta, tipo: emergente, glifo: esponja, titulo: "Ciudad esponja",
+     texto: "Las ciudades dejan de expulsar la lluvia: pavimentos que la absorben, plazas que se inundan a propósito, agua que se queda."}
+  - {ambito: planeta, tipo: emergente, glifo: salud, titulo: "Salud compartida",
+     texto: "La salud de las personas, los animales y los ecosistemas se cuida como una sola: se mide la salud de todo, del aire y el río a la gente."}
+  - {ambito: planeta, tipo: emergente, glifo: vuelve, titulo: "La naturaleza vuelve",
+     texto: "Se deja que la naturaleza recupere sitio: ríos sin presas, campos que se hacen bosque, animales que regresan."}
+  - {ambito: planeta, tipo: ruptura, glifo: antibioticos, titulo: "Sin antibióticos",
+     texto: "Los antibióticos dejan de funcionar contra las infecciones comunes. Un corte, un parto o una operación sencilla vuelven a ser un riesgo."}
+  - {ambito: planeta, tipo: ruptura, glifo: desastres, titulo: "Desastres a la vez",
+     texto: "Inundaciones, incendios y temporales llegan a la vez en muchos sitios. Los daños son tan grandes que ya nadie los asegura."}
+  - {ambito: planeta, tipo: ruptura, glifo: cosechas, titulo: "Cosechas que fallan",
+     texto: "Varias grandes zonas de cultivo del mundo pierden la cosecha el mismo año. La comida escasea también en los países ricos."}
+  - {ambito: planeta, tipo: ruptura, glifo: animales, titulo: "Hablamos con animales",
+     texto: "Se entiende lo que se dicen ballenas, aves y abejas, y qué les molesta de nuestras ciudades y objetos. Ya no hay excusa."}
+
+  # ---------------- SOCIEDAD
+  - {ambito: sociedad, tipo: tendencia, glifo: envejecer, titulo: "Vidas largas",
+     texto: "Cada vez hay más personas mayores y menos niños. Cuidar pasa a ser una tarea central de cada casa y de cada barrio."}
+  - {ambito: sociedad, tipo: tendencia, glifo: vivienda, titulo: "Vivienda escasa",
+     texto: "La vivienda sube más que los sueldos: casas más pequeñas, pisos compartidos a cualquier edad, vivir con la familia hasta tarde."}
+  - {ambito: sociedad, tipo: tendencia, glifo: solos, titulo: "Soledad no deseada",
+     texto: "Cada vez más gente vive sola y se siente sola. Crecen la ansiedad y la depresión, y la soledad se vuelve un asunto de salud pública."}
+  - {ambito: sociedad, tipo: tendencia, glifo: llegan, titulo: "Vecinos que llegan",
+     texto: "Personas que huyen del calor, la sequía o la guerra llegan a vivir aquí. Los barrios cambian de idioma, de comida y de costumbres."}
+  - {ambito: sociedad, tipo: emergente, glifo: barrio, titulo: "Barrios que deciden",
+     texto: "Los vecinos gestionan su energía, su agua y sus espacios comunes, con asamblea y presupuesto propios."}
+  - {ambito: sociedad, tipo: emergente, glifo: derechos, titulo: "Ríos con derechos",
+     texto: "Ríos, bosques y mares tienen derechos y alguien que habla por ellos en las decisiones públicas. Dañarlos es dañar a alguien."}
+  - {ambito: sociedad, tipo: emergente, glifo: generaciones, titulo: "Las generaciones futuras votan",
+     texto: "Alguien con poder real habla en nombre de quienes aún no han nacido. Cada decisión pública se mide también por lo que les deja."}
+  - {ambito: sociedad, tipo: emergente, glifo: pueblo, titulo: "Volver al pueblo",
+     texto: "Gente joven se instala en pueblos casi vacíos: trabajo a distancia, oficios recuperados, tierra que se vuelve a cultivar."}
+  - {ambito: sociedad, tipo: ruptura, glifo: prestamo, titulo: "Objetos sin dueño",
+     texto: "Nadie posee los objetos de uso: se toman prestados y se devuelven. Las cosas son del barrio, que las guarda y las repara."}
+  - {ambito: sociedad, tipo: ruptura, glifo: renta, titulo: "Renta para todos",
+     texto: "Todo el mundo recibe un ingreso por el hecho de existir. Trabajar deja de ser la condición para vivir."}
+  - {ambito: sociedad, tipo: ruptura, glifo: cartilla, titulo: "Cartilla climática",
+     texto: "Cada persona tiene una cuota anual de carbono, agua y materiales, como una cartilla de racionamiento. Viajar, comer o estrenar la gasta."}
+  - {ambito: sociedad, tipo: ruptura, glifo: vela, titulo: "Transporte sin combustión",
+     texto: "Se prohíben los motores que queman combustible: aviones, barcos y coches. Ir lejos vuelve a ser lento: vela, tren, bici, globo."}
+
+  # ---------------- TÉCNICA Y MATERIA
+  - {ambito: tecnica, tipo: tendencia, glifo: minerales, titulo: "Materias primas escasas",
+     texto: "Metales, arena y minerales se agotan o quedan en pocas manos. Cada vez cuesta más sacarlos, y el lugar de donde salen paga la cuenta."}
+  - {ambito: tecnica, tipo: tendencia, glifo: petroleo, titulo: "Fin del petróleo barato",
+     texto: "El petróleo fácil se acaba: lo que queda es más caro y sucio de sacar, y llega con sobresaltos. Lo que depende de él se vuelve incierto."}
+  - {ambito: tecnica, tipo: tendencia, glifo: conectado, titulo: "Todo conectado",
+     texto: "Comprar, pagar, ir al médico o abrir la puerta pasa por una aplicación y una empresa que lo registra todo. Sin conexión, nada funciona."}
+  - {ambito: tecnica, tipo: tendencia, glifo: basura, titulo: "Montañas de basura",
+     texto: "Crecen los residuos electrónicos y el plástico que nadie recicla. Lo que se tira dura siglos y viaja a otros países."}
+  - {ambito: tecnica, tipo: emergente, glifo: lowtech, titulo: "Low tech",
+     texto: "Se vuelve a técnicas simples y reparables: enfriar con barro, ventilar con la forma, moler a mano. Menos prestaciones, más duración."}
+  - {ambito: tecnica, tipo: emergente, glifo: crecen, titulo: "Materiales que crecen",
+     texto: "Hongos, algas y bacterias fabrican materiales: se cultivan en días, se usan y vuelven a la tierra."}
+  - {ambito: tecnica, tipo: emergente, glifo: fabrica, titulo: "Fábrica de barrio",
+     texto: "Cada barrio tiene su taller con impresoras 3D, fresadoras y gente que sabe repararlo casi todo. Se fabrica cerca y por encargo."}
+  - {ambito: tecnica, tipo: emergente, glifo: reparar, titulo: "Derecho a reparar",
+     texto: "La ley obliga a vender piezas, manuales y herramientas. Abrir un objeto y arreglarlo vuelve a ser lo normal."}
+  - {ambito: tecnica, tipo: ruptura, glifo: cadenas, titulo: "Cadenas rotas",
+     texto: "El comercio global se corta: lo que venía de lejos deja de llegar. Solo hay lo que se puede hacer, cultivar o recuperar cerca."}
+  - {ambito: tecnica, tipo: ruptura, glifo: apagon, titulo: "Apagón total",
+     texto: "Caen a la vez la red eléctrica y las comunicaciones durante semanas: sin luz, sin móvil, sin internet, sin pagos con tarjeta."}
+  - {ambito: tecnica, tipo: ruptura, glifo: fabricante, titulo: "El fabricante responde siempre",
+     texto: "Quien fabrica algo es responsable de ello para siempre: cuando deja de usarse, vuelve a sus manos. Nada puede acabar en un vertedero."}
+  - {ambito: tecnica, tipo: ruptura, glifo: libre, titulo: "Diseño libre",
+     texto: "Desaparecen las patentes: cualquier diseño se puede copiar, cambiar y fabricar en cualquier sitio."}

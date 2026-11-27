@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiradas</title>
+<!-- Generado por cartas.py desde cartas.yaml: no editar a mano (se sobrescribe). Funciona sin conexión. -->
+<style>
+  :root {
+    --tinta: #1B1D21; --texto: #3D4046; --gris: #6B6F76; --suave: #9A9DA3;
+    --fondo: #F5F3EE; --superficie: #FFFFFF; --linea: #E3E0D8;
+    --c-tendencia: #A86B12; --c-emergente: #1D746D; --c-ruptura: #6A3D9A;
+    --w: min(25vw, calc((100vh - 290px) * 63 / 88), 360px);
+    --mm: calc(var(--w) / 63);
+    --fuente: Aptos, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--fuente);
+         display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+  /* ---------- cabecera ---------- */
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 24px;
+           padding: 22px 40px 0; }
+  .marca h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .marca p { margin: 2px 0 0; font-size: 13px; color: var(--gris); }
+  .fantasma { background: transparent; border: 1px solid var(--linea); border-radius: 999px; padding: 8px 16px;
+              font-size: 13px; color: var(--texto); cursor: pointer; transition: border-color .15s, background .15s; }
+  .fantasma:hover { border-color: var(--suave); background: var(--superficie); }
+
+  .mandos { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
+            padding: 22px 40px 0; }
+  .modos { display: inline-flex; background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px;
+           padding: 3px; }
+  .modos button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; cursor: pointer;
+                  font-size: 14px; color: var(--gris); transition: background .15s, color .15s; }
+  .modos button .det { font-size: 12px; color: var(--suave); margin-left: 6px; }
+  .modos button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+  .modos button[aria-pressed="true"] .det { color: #A9ADB5; }
+  .robar { border: 0; border-radius: 999px; padding: 10px 22px; background: var(--tinta); color: #fff;
+           font-weight: 600; font-size: 14px; cursor: pointer; transition: transform .1s, background .15s; }
+  .robar:hover { background: #34373D; }
+  .robar:active { transform: scale(.98); }
+  .ambitos button { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 12px; }
+  .ambitos .ic { display: inline-flex; width: 15px; height: 15px; }
+  .ambitos .ic svg { width: 100%; height: 100%; }
+  .interruptor { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gris); cursor: pointer;
+                 user-select: none; }
+  .interruptor input { appearance: none; width: 30px; height: 18px; border-radius: 999px; background: var(--linea);
+                       position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .interruptor input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+                              border-radius: 50%; background: #fff; transition: transform .15s;
+                              box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .interruptor input:checked { background: var(--tinta); }
+  .interruptor input:checked::after { transform: translateX(12px); }
+
+  .consigna { text-align: center; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; margin: 26px auto 22px;
+              max-width: 46ch; color: var(--texto); padding: 0 24px; }
+  .consigna .tendencia { color: var(--c-tendencia); font-weight: 600; }
+  .consigna .emergente { color: var(--c-emergente); font-weight: 600; }
+  .consigna .ruptura { color: var(--c-ruptura); font-weight: 600; }
+
+  /* ---------- mesa ---------- */
+  main { flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--w) * .14);
+         padding: 0 32px 24px; }
+  .hueco { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .papel { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris);
+           display: flex; align-items: center; gap: 8px; }
+  .papel i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .papel b { color: var(--tinta); font-weight: 600; }
+  .cambiar { background: transparent; border: 0; color: var(--gris); font-size: 13px; cursor: pointer;
+             padding: 4px 10px; border-radius: 999px; }
+  .cambiar:hover:not(:disabled) { background: var(--superficie); color: var(--tinta); }
+  .cambiar:disabled { opacity: .35; cursor: default; }
+
+  /* ---------- pie ---------- */
+  footer { border-top: 1px solid var(--linea); padding: 14px 40px; display: flex; justify-content: space-between;
+           gap: 24px; flex-wrap: wrap; font-size: 12px; color: var(--gris); }
+  footer a { color: var(--texto); }
+  .teclas kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--linea); background: var(--superficie);
+                border-radius: 4px; padding: 1px 5px; color: var(--texto); }
+  .historial { width: 100%; color: var(--suave); }
+
+  /* ---------- carta (proporciones de la impresa, 63 × 88 mm) ---------- */
+  .carta { width: var(--w); height: calc(var(--w) * 88 / 63); perspective: 1400px; }
+  .giro { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+          transition: transform .6s cubic-bezier(.3,.7,.25,1); }
+  .carta.arriba .giro { transform: rotateY(180deg); }
+  .cara { position: absolute; inset: 0; backface-visibility: hidden; border-radius: calc(var(--mm) * 3.2);
+          background: var(--c); padding: 0 calc(var(--mm) * 1.1) calc(var(--mm) * 1.1); display: flex;
+          flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 30px -12px rgba(0,0,0,.25); }
+  .anverso { transform: rotateY(180deg); }
+  .plana .anverso { transform: none; position: relative; height: 100%; }
+  .banda { height: calc(var(--mm) * 9.4); flex: none; display: flex; align-items: center; justify-content: space-between;
+           padding: 0 calc(var(--mm) * 3.9); color: #fff; }
+  .banda .tipo { font-weight: 700; font-size: calc(var(--mm) * 2.8); letter-spacing: .16em; }
+  .banda svg { width: calc(var(--mm) * 6); height: calc(var(--mm) * 6); }
+  .interior { flex: 1; background: #fff; border-radius: calc(var(--mm) * 2); display: flex; flex-direction: column;
+              align-items: center; padding: calc(var(--mm) * 3.5) calc(var(--mm) * 3.9) calc(var(--mm) * 1.6);
+              min-height: 0; }
+  .glifo { width: calc(var(--mm) * 30); height: calc(var(--mm) * 30); color: var(--c); flex: none; }
+  .glifo img { width: 100%; height: 100%; display: block; }
+  .titulo { font-weight: 700; font-size: calc(var(--mm) * 4.3); line-height: 1.05; text-align: center;
+            min-height: calc(var(--mm) * 9.5); display: flex; align-items: center; margin-top: calc(var(--mm) * 2.5);
+            letter-spacing: -0.01em; }
+  .raya { width: calc(var(--mm) * 8); height: calc(var(--mm) * .4); background: var(--c);
+          margin: calc(var(--mm) * 1.2) 0; flex: none; }
+  .texto { font-size: calc(var(--mm) * 3.05); line-height: 1.3; color: var(--texto); text-align: center; flex: 1; }
+  .pie { width: 100%; display: flex; align-items: center; gap: calc(var(--mm) * 1.2); flex: none;
+         font-size: calc(var(--mm) * 2.3); font-weight: 700; letter-spacing: .08em; }
+  .pie svg { width: calc(var(--mm) * 4.2); height: calc(var(--mm) * 4.2); color: var(--tinta); flex: none; }
+  .pie .dist { margin-left: auto; color: var(--c); letter-spacing: 0; font-size: calc(var(--mm) * 2.5); }
+  .reverso { background: #fff; border: calc(var(--mm) * 1.1) solid var(--c); padding: 0; justify-content: space-between; }
+  .reverso .mosaico { display: grid; grid-template-columns: repeat(3, calc(var(--mm) * 12)); gap: calc(var(--mm) * 2) calc(var(--mm) * 4.5);
+                      justify-content: center; padding: calc(var(--mm) * 3.5) 0 calc(var(--mm) * 1.5); }
+  .reverso .mosaico i { display: block; width: calc(var(--mm) * 12); height: calc(var(--mm) * 12);
+                        color: color-mix(in srgb, var(--c) 38%, #fff); }
+  .reverso .mosaico svg { width: 100%; height: 100%; display: block; }
+  .reverso .franja { background: var(--c); color: #fff; text-align: center; padding: calc(var(--mm) * 2.6) 0;
+                     display: flex; flex-direction: column; gap: calc(var(--mm) * .8); }
+  .reverso .franja b { font-size: calc(var(--mm) * 4.6); letter-spacing: .2em; }
+  .reverso .franja span { font-size: calc(var(--mm) * 2.8); color: color-mix(in srgb, var(--c) 30%, #fff); }
+  .reverso .credito { text-align: center; font-size: calc(var(--mm) * 1.6); color: var(--gris); padding-bottom: calc(var(--mm) * 1.2); }
+
+  /* ---------- todas las cartas ---------- */
+  .velo { position: fixed; inset: 0; background: var(--fondo); z-index: 10; display: none; flex-direction: column; }
+  .velo.abierto { display: flex; }
+  .velo header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 20px 40px;
+                 border-bottom: 1px solid var(--linea); }
+  .velo h2 { margin: 0 12px 0 0; font-size: 18px; }
+  .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filtros button { border: 1px solid var(--linea); background: var(--superficie); border-radius: 999px; padding: 6px 12px;
+                    font-size: 13px; color: var(--texto); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .filtros button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .filtros button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .separa { width: 1px; height: 22px; background: var(--linea); }
+  .cerrar { margin-left: auto; }
+  .rejilla { flex: 1; overflow: auto; padding: 28px 40px 40px; display: grid; gap: 22px;
+             grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); justify-items: center;
+             --w: 190px; --mm: calc(var(--w) / 63); }
+  .cuenta { font-size: 13px; color: var(--gris); }
+  @media (prefers-reduced-motion: reduce) { .giro { transition: none; } }
+  @media (max-width: 760px) { :root { --w: min(44vw, 260px); } main { flex-wrap: wrap; } .barra, .mandos { padding-left: 18px; padding-right: 18px; } }
+</style>
+</head>
+<body>
+<div class="barra">
+  <div class="marca"><h1 id="titulo"></h1><p id="subtitulo"></p></div>
+  <button class="fantasma" id="ver">Ver todas las cartas</button>
+</div>
+<div class="mandos">
+  <div class="modos" role="group" aria-label="Manera de jugar">
+    <button data-modo="completa" aria-pressed="true">Completa<span class="det">T + E + R</span></button>
+    <button data-modo="palanca" aria-pressed="false">Palanca<span class="det">T + E</span></button>
+    <button data-modo="sacudida" aria-pressed="false">Sacudida<span class="det">E + R</span></button>
+  </div>
+  <button class="robar" id="robar">Robar cartas</button>
+  <div class="modos ambitos" role="group" aria-label="Ámbitos" id="ambitos"></div>
+</div>
+<p class="consigna" id="consigna"></p>
+<main id="mesa"></main>
+<footer>
+  <span><span id="credito"></span> · <a id="licencia" target="_blank" rel="license noopener"></a></span>
+  <span class="teclas"><kbd>Espacio</kbd> robar · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> cambiar una carta (una por tirada) · <kbd>T</kbd> ver todas</span>
+  <span class="historial" id="historial"></span>
+</footer>
+
+<div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="velo-titulo">
+  <header>
+    <h2 id="velo-titulo">Todas las cartas</h2>
+    <div class="filtros" id="f-tipo"></div>
+    <span class="separa"></span>
+    <div class="filtros" id="f-ambito"></div>
+    <span class="cuenta" id="cuenta"></span>
+    <button class="fantasma cerrar" id="cerrar">Cerrar <kbd style="font-size:11px">Esc</kbd></button>
+  </header>
+  <div class="rejilla" id="rejilla"></div>
+</div>
+
+<script>
+const D = /*DATOS*/null;
+const MODOS = {
+  completa: { tipos: ["tendencia", "emergente", "ruptura"],
+    consigna: 'Diseña el objeto que usa <span class="emergente">la palanca</span> contra <span class="tendencia">el problema</span>, en el mundo de <span class="ruptura">la sacudida</span>.' },
+  palanca: { tipos: ["tendencia", "emergente"],
+    consigna: 'Diseña el objeto que usa <span class="emergente">la palanca</span> contra <span class="tendencia">el problema</span>.' },
+  sacudida: { tipos: ["emergente", "ruptura"],
+    consigna: 'En el mundo de <span class="ruptura">la sacudida</span>, ¿qué crece desde <span class="emergente">la palanca</span>? Diseña el objeto.' },
+};
+let modo = "completa", ambito = "distintos", mano = [], cambioUsado = false, historial = [];
+let filtro = { tipo: null, ambito: null };
+const $ = (s) => document.querySelector(s);
+const azar = (l) => l[Math.floor(Math.random() * l.length)];
+
+function reverso(tipo) {
+  const t = D.tipos[tipo];
+  const g = D.cartas.filter((c) => c.tipo === tipo).slice(0, 12).map((c) => `<i>${c.svg}</i>`);
+  return `<div class="cara reverso" style="--c:#${t.color}">
+    <div class="mosaico">${g.slice(0, 6).join("")}</div>
+    <div class="franja"><b>${t.nombre.toUpperCase()}</b><span>${t.papel} · ${t.cono}</span></div>
+    <div class="mosaico">${g.slice(6).join("")}</div>
+    <div class="credito">${D.meta.titulo} · ${D.meta.credito_corto} · ${D.meta.licencia}</div></div>`;
+}
+function anverso(c) {
+  const t = D.tipos[c.tipo], a = D.ambitos[c.ambito];
+  return `<div class="cara anverso" style="--c:#${t.color}">
+    <div class="banda"><span class="tipo">${t.nombre.toUpperCase()}</span>${a.icono}</div>
+    <div class="interior"><div class="glifo">${c.img ? `<img src="${c.img}" alt="">` : c.svg}</div><div class="titulo">${c.titulo}</div>
+      <div class="raya"></div><div class="texto">${c.texto}</div>
+      <div class="pie">${a.icono}<span>${a.nombre.toUpperCase()}</span><span class="dist">${t.cono}</span></div></div></div>`;
+}
+function elegir(tipo, excluir) {
+  const otros = mano.filter((c, i) => c && i !== excluir);
+  let lista = D.cartas.filter((c) => c.tipo === tipo && !mano.includes(c));
+  if (ambito === "distintos") {
+    const usados = new Set(otros.map((c) => c.ambito));
+    const libres = lista.filter((c) => !usados.has(c.ambito));
+    if (libres.length) lista = libres;
+  } else if (ambito !== "cualquiera") {
+    lista = lista.filter((c) => c.ambito === ambito);
+  }
+  return azar(lista);
+}
+function pintarMesa(boca_arriba) {
+  const tipos = MODOS[modo].tipos;
+  $("#consigna").innerHTML = MODOS[modo].consigna;
+  $("#mesa").innerHTML = tipos.map((tipo, i) => {
+    const t = D.tipos[tipo], c = mano[i];
+    return `<div class="hueco">
+      <div class="papel" style="--c:#${t.color}"><i></i><b>${t.nombre}</b> ${t.papel}</div>
+      <div class="carta ${c && boca_arriba ? "arriba" : ""}" id="carta${i}"><div class="giro">
+        ${reverso(tipo)}${c ? anverso(c) : ""}</div></div>
+      <button class="cambiar" data-i="${i}" ${!c || cambioUsado ? "disabled" : ""}>↻ Cambiar</button></div>`;
+  }).join("");
+  document.querySelectorAll(".cambiar").forEach((b) => b.onclick = () => cambiar(+b.dataset.i));
+}
+function voltear(indices) {
+  indices.forEach((i, k) => setTimeout(() => $("#carta" + i)?.classList.add("arriba"), 120 + k * 240));
+}
+function anotar(extra = "") {
+  const linea = mano.map((c) => c.titulo).join(" + ") + extra;
+  if (extra) historial[0] = linea; else historial.unshift(linea);
+  $("#historial").textContent = "Últimas tiradas: " + historial.slice(0, 4).join("   ·   ");
+}
+function robar() {
+  const tipos = MODOS[modo].tipos;
+  document.querySelectorAll(".carta").forEach((el) => el.classList.remove("arriba"));
+  setTimeout(() => {
+    mano = [];
+    tipos.forEach((tipo, i) => { mano[i] = elegir(tipo, i); });
+    cambioUsado = false;
+    pintarMesa(false);
+    voltear(tipos.map((_, i) => i));
+    anotar();
+  }, mano.length ? 450 : 0);
+}
+function cambiar(i) {
+  if (cambioUsado || !mano[i]) return;
+  $("#carta" + i).classList.remove("arriba");
+  setTimeout(() => {
+    mano[i] = elegir(MODOS[modo].tipos[i], i);
+    cambioUsado = true;
+    pintarMesa(true);
+    $("#carta" + i).classList.remove("arriba");
+    voltear([i]);
+    anotar(" (con un cambio)");
+  }, 450);
+}
+
+/* ---------- todas las cartas ---------- */
+function chips(caja, opciones, clave) {
+  caja.innerHTML = [["", "Todos", null]].concat(opciones).map(([v, txt, color]) =>
+    `<button data-v="${v}" aria-pressed="${(filtro[clave] || "") === v}" ${color ? `style="--c:#${color}"` : ""}>${color ? "<i></i>" : ""}${txt}</button>`).join("");
+  caja.querySelectorAll("button").forEach((b) => b.onclick = () => { filtro[clave] = b.dataset.v || null; pintarGaleria(); });
+}
+function pintarGaleria() {
+  chips($("#f-tipo"), Object.entries(D.tipos).map(([k, t]) => [k, t.nombre, t.color]), "tipo");
+  chips($("#f-ambito"), Object.entries(D.ambitos).map(([k, a]) => [k, a.nombre, null]), "ambito");
+  const orden = Object.keys(D.tipos);
+  const lista = D.cartas.filter((c) => (!filtro.tipo || c.tipo === filtro.tipo) && (!filtro.ambito || c.ambito === filtro.ambito))
+    .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo));
+  $("#cuenta").textContent = `${lista.length} de ${D.cartas.length}`;
+  $("#rejilla").innerHTML = lista.map((c) => `<div class="carta plana">${anverso(c)}</div>`).join("");
+}
+function abrir() { pintarGaleria(); $("#velo").classList.add("abierto"); $("#cerrar").focus(); }
+function cerrarVelo() { $("#velo").classList.remove("abierto"); $("#ver").focus(); }
+
+/* ---------- arranque ---------- */
+document.title = D.meta.titulo + " · tiradas";
+$("#titulo").textContent = D.meta.titulo;
+$("#subtitulo").textContent = D.meta.subtitulo;
+$("#credito").textContent = D.meta.credito;
+$("#licencia").textContent = D.meta.licencia;
+$("#licencia").href = D.meta.licencia_url;
+$("#licencia").title = D.meta.licencia_texto;
+document.querySelectorAll(".modos button").forEach((b) => b.onclick = () => {
+  modo = b.dataset.modo;
+  document.querySelectorAll(".modos button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  mano = []; cambioUsado = false; pintarMesa(false);
+});
+function pintarAmbitos() {
+  const op = [["distintos", "Distintos", null], ["cualquiera", "Cualquiera", null]]
+    .concat(Object.entries(D.ambitos).map(([k, a]) => [k, a.nombre, a.icono]));
+  $("#ambitos").innerHTML = op.map(([k, txt, ic]) =>
+    `<button data-a="${k}" aria-pressed="${k === ambito}" title="${k === "distintos" ? "Una carta de cada ámbito" : k === "cualquiera" ? "Sin condición de ámbito" : "Todas las cartas de " + txt}">${ic ? `<span class="ic">${ic}</span>` : ""}${txt}</button>`).join("");
+  document.querySelectorAll("#ambitos button").forEach((b) => b.onclick = () => {
+    ambito = b.dataset.a; pintarAmbitos(); mano = []; cambioUsado = false; pintarMesa(false);
+  });
+}
+pintarAmbitos();
+$("#robar").onclick = robar;
+$("#ver").onclick = abrir;
+$("#cerrar").onclick = cerrarVelo;
+document.addEventListener("keydown", (e) => {
+  const abierto = $("#velo").classList.contains("abierto");
+  if (e.key === "Escape" && abierto) return cerrarVelo();
+  if (abierto) return;
+  if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); robar(); }
+  if (e.key === "t" || e.key === "T") abrir();
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= MODOS[modo].tipos.length) cambiar(n - 1);
+});
+pintarMesa(false);
+</script>
+</body>
+</html>
